@@ -900,30 +900,95 @@ body.nav-open { overflow: hidden; }
 .section--navy .check-list li { color: #dbe3ea; }
 .section--navy .check-list li::before { border-color: var(--accent-light); }
 
-.pull-quote {
-  margin-top: 30px;
-  padding: 26px 30px;
-  background: var(--cream-deep);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--radius-card) var(--radius-card) 0;
-  font-family: var(--font-display);
-  font-size: 1.22rem;
-  line-height: 1.5;
-  color: var(--navy);
+/* ============================================================
+   QUOTE BUBBLE (thought cloud, sits inside a copy column)
+
+   The lobed edge is a real cloud outline, not border-radius.
+   Roughly three dozen overlapping circles chained around the
+   perimeter, joined at their intersection points so it is one
+   continuous path with no internal seams. Every lobe sits fully
+   inside the viewBox, stroke included, so nothing gets clipped
+   flat at the edges.
+
+   Colours are baked into the SVG, so there are two reciprocal
+   variants that swap by section:
+     light  cream fill, navy stroke      (cream sections)
+     dark   navy fill, off white stroke  (navy sections)
+
+   The solid core runs 7% in horizontally and 17% in vertically.
+   The padding below keeps text on that core and off the lobes.
+   ============================================================ */
+.quote-bubble {
+  --bubble-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200' preserveAspectRatio='none'%3E%3Cpath d='M 18.2 60.2 A 30.6 30.6 0 0 1 8.4 17.3 A 30.6 30.6 0 0 1 51.7 9.0 A 30.5 30.5 0 0 1 92.8 14.6 A 22.5 22.5 0 0 1 117.0 15.4 A 22.8 22.8 0 0 1 136.5 12.1 A 29.5 29.5 0 0 1 174.1 10.4 A 28.6 28.6 0 0 1 207.3 11.0 A 28.0 28.0 0 0 1 242.0 13.2 A 24.8 24.8 0 0 1 267.3 12.2 A 27.5 27.5 0 0 1 299.7 11.5 A 27.5 27.5 0 0 1 331.5 11.7 A 27.2 27.2 0 0 1 365.8 14.2 A 23.4 23.4 0 0 1 389.6 13.4 A 25.9 25.9 0 0 1 420.5 13.0 A 25.5 25.5 0 0 1 435.5 8.5 A 27.6 27.6 0 0 1 468.8 49.6 A 27.0 27.0 0 0 1 467.9 79.8 A 26.6 26.6 0 0 1 466.0 112.7 A 23.8 23.8 0 0 1 460.8 144.3 A 26.2 26.2 0 0 1 466.3 182.6 A 26.2 26.2 0 0 1 427.7 184.7 A 24.4 24.4 0 0 1 396.2 184.6 A 22.3 22.3 0 0 1 371.0 184.2 A 22.2 22.2 0 0 1 349.2 186.3 A 26.2 26.2 0 0 1 316.5 186.6 A 24.9 24.9 0 0 1 288.7 186.7 A 25.4 25.4 0 0 1 263.7 189.3 A 30.0 30.0 0 0 1 224.8 188.4 A 26.7 26.7 0 0 1 195.1 188.1 A 27.0 27.0 0 0 1 161.5 186.2 A 24.1 24.1 0 0 1 132.9 184.5 A 22.2 22.2 0 0 1 110.3 185.7 A 24.9 24.9 0 0 1 79.3 185.3 A 23.2 23.2 0 0 1 52.8 184.8 A 26.6 26.6 0 0 1 12.5 150.4 A 27.0 27.0 0 0 1 13.4 116.6 A 24.7 24.7 0 0 1 16.1 86.0 A 21.3 21.3 0 0 1 18.2 60.2 Z' fill='%23e2d9c4' stroke='%2314304a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --bubble-line: var(--navy);
+  position: relative;
+  margin: 40px 0 0;
 }
-.section--navy .pull-quote { background: var(--navy-card); color: #f2ede2; border-left-color: var(--accent-light); }
-.pull-quote cite {
-  display: block;
-  margin-top: 12px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
+.section--navy .quote-bubble {
+  --bubble-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200' preserveAspectRatio='none'%3E%3Cpath d='M 18.2 60.2 A 30.6 30.6 0 0 1 8.4 17.3 A 30.6 30.6 0 0 1 51.7 9.0 A 30.5 30.5 0 0 1 92.8 14.6 A 22.5 22.5 0 0 1 117.0 15.4 A 22.8 22.8 0 0 1 136.5 12.1 A 29.5 29.5 0 0 1 174.1 10.4 A 28.6 28.6 0 0 1 207.3 11.0 A 28.0 28.0 0 0 1 242.0 13.2 A 24.8 24.8 0 0 1 267.3 12.2 A 27.5 27.5 0 0 1 299.7 11.5 A 27.5 27.5 0 0 1 331.5 11.7 A 27.2 27.2 0 0 1 365.8 14.2 A 23.4 23.4 0 0 1 389.6 13.4 A 25.9 25.9 0 0 1 420.5 13.0 A 25.5 25.5 0 0 1 435.5 8.5 A 27.6 27.6 0 0 1 468.8 49.6 A 27.0 27.0 0 0 1 467.9 79.8 A 26.6 26.6 0 0 1 466.0 112.7 A 23.8 23.8 0 0 1 460.8 144.3 A 26.2 26.2 0 0 1 466.3 182.6 A 26.2 26.2 0 0 1 427.7 184.7 A 24.4 24.4 0 0 1 396.2 184.6 A 22.3 22.3 0 0 1 371.0 184.2 A 22.2 22.2 0 0 1 349.2 186.3 A 26.2 26.2 0 0 1 316.5 186.6 A 24.9 24.9 0 0 1 288.7 186.7 A 25.4 25.4 0 0 1 263.7 189.3 A 30.0 30.0 0 0 1 224.8 188.4 A 26.7 26.7 0 0 1 195.1 188.1 A 27.0 27.0 0 0 1 161.5 186.2 A 24.1 24.1 0 0 1 132.9 184.5 A 22.2 22.2 0 0 1 110.3 185.7 A 24.9 24.9 0 0 1 79.3 185.3 A 23.2 23.2 0 0 1 52.8 184.8 A 26.6 26.6 0 0 1 12.5 150.4 A 27.0 27.0 0 0 1 13.4 116.6 A 24.7 24.7 0 0 1 16.1 86.0 A 21.3 21.3 0 0 1 18.2 60.2 Z' fill='%231b3c5a' stroke='%23f4efe4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --bubble-line: #f4efe4;
+}
+
+.quote-bubble blockquote {
+  position: relative;
+  min-height: 140px;
+  padding: 34px 46px 32px;
+  background-image: var(--bubble-art);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 16px rgba(20, 34, 46, 0.16));
+}
+.section--navy .quote-bubble blockquote {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.32));
+}
+
+.quote-bubble blockquote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14rem;
+  line-height: 1.6;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+.section--navy .quote-bubble blockquote p { color: #f2ede2; }
+.quote-bubble .quote-em { color: var(--accent-deep); }
+.section--navy .quote-bubble .quote-em { color: var(--accent-light); }
+
+/* marks run inline so they hug the first and last word */
+.quote-bubble .quote-mark {
+  font-family: var(--font-display);
   font-style: normal;
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 0;
+  color: var(--bubble-line);
+  opacity: 0.55;
+}
+.quote-bubble .quote-mark--open { margin-right: 2px; vertical-align: -0.22em; }
+.quote-bubble .quote-mark--close { margin-left: 3px; vertical-align: -0.34em; }
+
+.quote-bubble figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0 46px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent-deep);
 }
-.section--navy .pull-quote cite { color: var(--accent-light); }
+.section--navy .quote-bubble figcaption { color: var(--accent-light); }
+.quote-bubble figcaption::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.section--navy .quote-bubble figcaption::before { background: var(--accent-light); }
 
 /* ============================================================
    SERVICE CARDS
@@ -1570,5 +1635,8 @@ body[data-page="404"] main { flex: 1 1 auto; display: flex; flex-direction: colu
   .faq-q { padding: 18px 20px; font-size: 1.03rem; }
   .faq-a-inner { padding: 0 20px 20px; }
   .lockup .lockup-caps { letter-spacing: 0.13em; padding-top: 16px; margin-top: 16px; }
+  .quote-bubble blockquote { padding: 30px 34px 28px; min-height: 120px; }
+  .quote-bubble blockquote p { font-size: 1.04rem; }
+  .quote-bubble figcaption { margin-left: 34px; letter-spacing: 0.15em; }
   .commit p { font-size: 0.88rem; }
 }
